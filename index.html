@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pulse — AI Smart Ambulance Network</title>
+<meta name="description" content="AI-powered ambulance dispatch: instant triage, live GPS tracking and nearest-hospital routing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="word">pulse<span>.</span></span>
+      <span class="tag">AI SMART AMBULANCE</span>
+    </div>
+    <nav class="links">
+      <a href="#hero">Home</a>
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#tracking">Tracking</a>
+      <a href="#security">Security</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#request" class="btn btn-primary" style="padding:10px 20px;">Emergency</a>
+      <button class="burger" id="burgerBtn" aria-label="Open menu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero">Home</a>
+  <a href="#services">Services</a>
+  <a href="#how">How it works</a>
+  <a href="#tracking">Tracking</a>
+  <a href="#security">Security</a>
+  <a href="#reviews">Reviews</a>
+  <a href="#contact">Contact</a>
+  <a href="#request" class="btn btn-primary">Request Ambulance</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>AI DISPATCH NETWORK · LIVE</div>
+      <h1>Six minutes is the difference between a scare and <em>a save</em>.</h1>
+      <p class="lede">Pulse reads the symptoms, ranks the emergency, and routes the nearest ambulance before you've finished dialling — real-time GPS, AI triage and hospital matching in one network.</p>
+      <div class="hero-actions">
+        <a href="#request" class="btn btn-primary">Request Ambulance</a>
+        <a href="#how" class="btn btn-ghost-dark">See how it works</a>
+      </div>
+      <div class="hero-trust">
+        <div><strong>04:12</strong>avg. dispatch time</div>
+        <div><strong>128</strong>ambulances live now</div>
+        <div><strong>42</strong>cities covered</div>
+      </div>
+    </div>
+
+    <div class="monitor reveal">
+      <div class="monitor-top">
+        <span class="label">Vitals · Network Feed</span>
+        <span class="live">LIVE</span>
+      </div>
+      <div class="ecg-wrap">
+        <svg viewBox="0 0 600 110" preserveAspectRatio="none">
+          <path d="M0,55 L40,55 L55,20 L70,95 L85,55 L120,55 L135,40 L150,70 L165,55 L300,55 L315,20 L330,95 L345,55 L380,55 L395,40 L410,70 L425,55 L600,55 L615,20 L630,95 L645,55 L680,55 L695,40 L710,70 L725,55" />
+        </svg>
+      </div>
+      <div class="stat-row">
+        <div class="stat-chip"><div class="n">6.2m</div><div class="l">Median ETA</div></div>
+        <div class="stat-chip"><div class="n">99.4%</div><div class="l">Uptime</div></div>
+        <div class="stat-chip"><div class="n">24/7</div><div class="l">AI Triage</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider on-dark"><svg viewBox="0 0 1200 46" preserveAspectRatio="none"><path d="M0,23 L520,23 L534,6 L548,40 L562,23 L680,23 L1200,23"/></svg></div>
+
+<!-- EMERGENCY REQUEST + AI TRIAGE -->
+<section id="request">
+  <div class="wrap request-grid">
+    <div class="request-copy reveal">
+      <div class="eyebrow"><span class="dot"></span>STEP ONE</div>
+      <h2>Tell us what's wrong. The AI decides how fast to move.</h2>
+      <p>Describe the patient's symptoms in your own words. Pulse's triage model classifies urgency in seconds and reserves the nearest available unit automatically.</p>
+      <div class="triage-legend">
+        <div class="row"><span class="sw crit"></span>Critical — unit dispatched immediately</div>
+        <div class="row"><span class="sw mod"></span>Moderate — priority queue, ETA under 12 min</div>
+        <div class="row"><span class="sw low"></span>Stable — standard booking, ETA under 25 min</div>
+      </div>
+    </div>
+
+    <div class="card-form reveal">
+      <form id="triageForm">
+        <div class="field-row">
+          <div class="field">
+            <label for="pName">Patient name <span class="req">*</span></label>
+            <input type="text" id="pName" required placeholder="e.g. Aadil">
+          </div>
+          <div class="field">
+            <label for="pAge">Age <span class="req">*</span></label>
+            <input type="number" id="pAge" required min="0" max="120" placeholder="e.g. 20">
+          </div>
+        </div>
+        <div class="field">
+          <label for="pPhone">Contact number <span class="req">*</span></label>
+          <input type="tel" id="pPhone" required placeholder="10-digit mobile number">
+        </div>
+        <div class="field">
+          <label for="pSymptoms">Symptoms <span class="req">*</span></label>
+          <textarea id="pSymptoms" required placeholder="e.g. chest pain, breathless since morning"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Run AI Priority Check</button>
+        <p class="form-note">This is a demo triage model for a student prototype — not a certified medical device. In a real emergency, always call your local emergency number.</p>
+      </form>
+
+      <div class="searching" id="searching"><span class="spinner"></span>Scanning nearest available units…</div>
+
+      <div class="triage-result" id="triageResult">
+        <span class="triage-badge" id="triageBadge"></span>
+        <div class="triage-lines">
+          <div><div class="l">Patient</div><div class="v" id="rName">—</div></div>
+          <div><div class="l">AI Priority</div><div class="v" id="rPriority">—</div></div>
+          <div><div class="l">Nearest Unit</div><div class="v" id="rUnit">—</div></div>
+          <div><div class="l">Estimated Arrival</div><div class="v" id="rEta">—</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span>THE NETWORK</div>
+      <h2>Everything a dispatch call needs, in one system.</h2>
+      <p>Pulse connects the patient, the ambulance and the hospital on a single live feed — no phone tag, no guesswork.</p>
+    </div>
+    <div class="grid-4">
+      <div class="service-card reveal">
+        <div class="icon-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>
+        </div>
+        <h3>Live GPS Tracking</h3>
+        <p>Every ambulance broadcasts its position every 3 seconds so families see exactly where help is.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="icon-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M7 12h5M12 12l4.5-4.7M12 12l4.5 4.7"/></svg>
+        </div>
+        <h3>AI Route Optimization</h3>
+        <p>Live traffic, road closures and signal data are weighed every few seconds to pick the fastest path.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="icon-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V8l8-4 8 4v13"/><path d="M9 21v-6h6v6"/><path d="M12 8v4M10 10h4"/></svg>
+        </div>
+        <h3>Nearby Hospitals</h3>
+        <p>Matches patients to the closest hospital with free ICU beds and the right specialists on call.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="icon-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20c1-3.6 4-5.4 7.5-5.4s6.5 1.8 7.5 5.4"/></svg>
+        </div>
+        <h3>On-call Doctors</h3>
+        <p>A remote doctor joins the ride over video for critical cases, guiding the paramedic in real time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span>THE SEQUENCE</div>
+      <h2>From a symptom to a stretcher, in four steps.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">01</div><h3>Request logged</h3><p>Patient details and symptoms are submitted through the form or emergency line.</p></div>
+      <div class="step reveal"><div class="num">02</div><h3>AI triage</h3><p>The model ranks urgency — critical, moderate or stable — in under two seconds.</p></div>
+      <div class="step reveal"><div class="num">03</div><h3>Unit dispatched</h3><p>The nearest free ambulance is assigned and given the AI-optimized route.</p></div>
+      <div class="step reveal"><div class="num">04</div><h3>Live arrival</h3><p>Family and hospital both track the ambulance until it reaches the door.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKING -->
+<section id="tracking">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span>LIVE TRACKING</div>
+      <h2>Watch the ambulance move, not just a status label.</h2>
+      <p>A live map view keeps everyone — patient, family and hospital reception — on the same page until arrival.</p>
+    </div>
+    <div class="track-panel reveal">
+      <div class="track-map">
+        <div class="road h1"></div>
+        <div class="road v1"></div>
+        <div class="road h2"></div>
+        <div class="pin hospital" title="City Hospital">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v8M8 12h8"/></svg>
+        </div>
+        <div class="pin patient" title="Patient location">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div class="amb-marker" title="Ambulance en route">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0E17" stroke-width="1.8"><path d="M3 16V9a2 2 0 0 1 2-2h9l4 4v5"/><circle cx="7.5" cy="17" r="1.6"/><circle cx="16.5" cy="17" r="1.6"/><path d="M8 8v3M6.5 9.5h3"/></svg>
+        </div>
+      </div>
+      <div class="track-info">
+        <div>
+          <h3>Unit PA-114</h3>
+          <p>En route to Father Agnel Cross, Sector 62 · driver Rakesh S.</p>
+          <div class="eta-box"><div class="l">Arriving in</div><div class="v" id="etaClock">06:24</div></div>
+          <div class="unit-list">
+            <div class="u"><span>Distance remaining</span><b>3.1 km</b></div>
+            <div class="u"><span>Current speed</span><b>46 km/h</b></div>
+            <div class="u"><span>Hospital notified</span><b>Yes</b></div>
+          </div>
+        </div>
+        <button class="btn btn-pulse" id="trackBtn" style="width:100%;">Track Ambulance Status</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECURITY -->
+<section id="security">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span>TRUST &amp; SAFETY</div>
+      <h2>Emergency data deserves hospital-grade handling.</h2>
+      <p>Every request, location ping and medical note moves through the same protections we'd want for our own families.</p>
+    </div>
+    <div class="grid-3">
+      <div class="sec-card reveal">
+        <div class="icon-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6l7-3z"/></svg></div>
+        <h3>End-to-end encryption</h3>
+        <p>Every request is encrypted in transit and at rest, so patient details stay private end to end.</p>
+      </div>
+      <div class="sec-card reveal">
+        <div class="icon-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Verified medical data handling</h3>
+        <p>Access to health records is role-based and logged — no record is viewed without a reason.</p>
+      </div>
+      <div class="sec-card reveal">
+        <div class="icon-badge"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="7" rx="1.6"/><rect x="4" y="14" width="16" height="7" rx="1.6"/><circle cx="8" cy="6.5" r="0.8" fill="currentColor" stroke="none"/><circle cx="8" cy="17.5" r="0.8" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Fail-safe servers</h3>
+        <p>Redundant regional servers mean dispatch keeps running even if one data center goes down.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head center reveal" style="margin-left:auto;margin-right:auto;">
+      <div class="eyebrow" style="justify-content:center;"><span class="dot"></span>FROM THE FIELD</div>
+      <h2>What families and hospitals say</h2>
+    </div>
+    <div class="grid-3">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"The tracking screen kept my hands from shaking. I could see the ambulance turn onto our street before the doorbell even rang."</p>
+        <div class="reviewer">
+          <div class="avatar" style="background:var(--pulse);">M</div>
+          <div class="who"><b>Meera K.</b><span>Patient's daughter</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"Our ER gets a heads-up with the AI priority level before the patient even arrives, so the right team is already scrubbed in."</p>
+        <div class="reviewer">
+          <div class="avatar" style="background:var(--signal);">R</div>
+          <div class="who"><b>Dr. Rohan V.</b><span>Emergency Medicine, City Hospital</span></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p class="quote">"As a paramedic, the AI-suggested route has saved us from three separate road closures this month alone."</p>
+        <div class="reviewer">
+          <div class="avatar" style="background:#E7A33E;">S</div>
+          <div class="who"><b>Sana T.</b><span>Paramedic, Unit PA-114</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow"><span class="dot"></span>GET IN TOUCH</div>
+      <h2>Global Dispatch Headquarters</h2>
+    </div>
+    <div class="contact-grid reveal">
+      <div class="contact-left">
+        <h3>Talk to the dispatch team</h3>
+        <p class="sub">For partnerships, hospital onboarding, or press — not for real emergencies.</p>
+        <div class="cinfo">
+          <div class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.5 21 3 14.5 3 6a2 2 0 0 1 1-2z"/></svg></div>
+          <div><div class="t">24/7 Helpline</div><div class="d">+91 1800-PULSE-AI</div></div>
+        </div>
+        <div class="cinfo">
+          <div class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div><div class="t">Email</div><div class="d">dispatch@pulse-ai-network.demo</div></div>
+        </div>
+        <div class="cinfo">
+          <div class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.5 21 3 14.5 3 6a2 2 0 0 1 1-2z"/></svg></div>
+          <div><div class="t">24/7 Helpline</div><div class="d">+91 1800-PULSE-AI</div></div>
+        </div>
+        <div class="cinfo">
+          <div class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+          <div><div class="t">Email</div><div class="d">dispatch@pulse-ai-network.demo</div></div>
+        </div>
+        <div class="cinfo">
+          <div class="icon-badge"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div>
+          <div><div class="t">Operations hub</div><div class="d">Sector 62, Noida, India</div></div>
+        </div>
+        <a href="#" class="btn btn-ghost-dark" style="margin-top:10px;">Contact on WhatsApp</a>
+      </div>
+      <div class="contact-right">
+        <form id="contactForm">
+          <div class="field"><label for="cName">Your name</label><input type="text" id="cName" placeholder="Full name"></div>
+          <div class="field"><label for="cEmail">Email</label><input type="email" id="cEmail" placeholder="you@email.com"></div>
+          <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" placeholder="How can we help?"></textarea></div>
+          <button type="submit" class="btn btn-pulse" style="width:100%;">Send Message</button>
+          <p class="toast-note" id="contactToast">Message received — our team will reply within 24 hours.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="brand" style="color:#fff;">
+        <span class="word" style="color:#fff;">pulse<span>.</span></span>
+        <span class="tag">AI SMART AMBULANCE</span>
+      </div>
+      <div class="foot-links">
+        <div>
+          <h4>Product</h4>
+          <ul><li><a href="#services">Services</a></li><li><a href="#tracking">Tracking</a></li><li><a href="#security">Security</a></li></ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li><li><a href="#request">Emergency</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Pulse AI Smart Ambulance. Student prototype — not a certified emergency service.</span>
+      <span>Built for BTech CSE (AI) internship project.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html
